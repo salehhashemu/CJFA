@@ -1,0 +1,106 @@
+/* کانتینر اصلی */
+.super-dashboard-v21 {
+    background: #f8f9fa;
+    border-radius: 40px;
+    padding: 25px;
+    direction: rtl;
+}
+
+/* مربع گرافیکی آمار نهایی (Linear Square Card) */
+.final-stats-square {
+    background: linear-gradient(145deg, #1a1a1c, #2c2c2e);
+    border-radius: 35px;
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto 35px auto;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.stat-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.stat-line:last-child { border-bottom: none; }
+
+.stat-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    font-size: 22px;
+    background: rgba(255,255,255,0.05);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.stat-text {
+    color: #cecece;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-family: 'Consolas', monospace;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+/* رنگ‌های اختصاصی نئون */
+.val-gf { color: #007aff; text-shadow: 0 0 10px rgba(0,122,255,0.3); }
+.val-ga { color: #ff3b30; text-shadow: 0 0 10px rgba(255,59,48,0.3); }
+.val-wr { color: #bf5af2; text-shadow: 0 0 10px rgba(191,90,242,0.3); }
+.val-diff { color: #34c759; text-shadow: 0 0 10px rgba(52,199,89,0.3); }
+
+/* چیدمان نمودارها */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+}
+
+.chart-card {
+    background: #ffffff;
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    border: 1px solid #f1f1f1;
+}
+
+.span-4 { grid-column: span 4; }
+.span-6 { grid-column: span 6; }
+.span-12 { grid-column: span 12; }
+
+.chart-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #8e8e93;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* جدول مسابقات */
+.history-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+.history-row { background: #fff; border-radius: 15px; overflow: hidden; }
+.history-row td { padding: 15px; border: 1px solid #f1f1f1; }
+.history-row td:first-child { border-radius: 0 15px 15px 0; }
+.history-row td:last-child { border-radius: 15px 0 0 15px; }
+
+.index-badge {
+    background: #1d1d1f;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}

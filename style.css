@@ -1,0 +1,848 @@
+:root {
+    --primary: #007aff;
+    --primary-grad: linear-gradient(135deg, #007aff, #00c6ff);
+    --danger: #ff3b30;
+    --bg: #f2f2f7;
+    --glass: rgba(255, 255, 255, 0.75);
+    --font-vazir: 'Vazirmatn', sans-serif;
+}
+
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; text-align: center; }
+
+* { font-family: var(--font-vazir); box-sizing: border-box; outline: none; }
+
+body { background: var(--bg); margin: 0; display: flex; height: 100vh; overflow: hidden; color: #1d1d1f; }
+
+.sidebar { width: 300px; background: #fff; border-left: 1px solid rgba(0,0,0,0.08); padding: 40px 20px; display: flex; flex-direction: column; z-index: 100; }
+
+.folder-btn { padding: 16px 20px; margin-bottom: 10px; border-radius: 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: #fbfbfd; border: 1px solid #e5e5e7; transition: all 0.3s; }
+.folder-btn:hover { background: #fff; transform: translateX(-5px); }
+.folder-btn.active { background: var(--primary-grad); color: white; border-color: transparent; box-shadow: 0 8px 25px rgba(0,122,255,0.3); }
+
+.main-wrapper { flex: 1; padding: 50px; overflow-y: auto; scroll-behavior: smooth; }
+
+.glass-card { background: var(--glass); backdrop-filter: blur(25px) saturate(180%); border-radius: 30px; padding: 30px; border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 20px 40px rgba(0,0,0,0.05); margin-bottom: 25px; }
+
+/* بازطراحی بخش تب‌ها */
+.tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 35px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 20px;
+    border: none;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;cursor: grab; /* تغییر شکل ماوس به دست */
+    user-select: none; /* جلوگیری از انتخاب شدن متن هنگام کشیدن */
+    scrollbar-width: none;
+}
+
+/* حذف خط زیرین قدیمی و تبدیل به دکمه */
+.tab-item {
+    padding: 12px 24px;
+    cursor: pointer;
+    font-weight: 700;
+    color: #636366;
+    border-radius: 14px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    flex-shrink: 0;
+pointer-events: auto;
+}
+
+.tab-item .icon {
+    font-size: 1.2rem;
+}
+.tabs:active {
+    cursor: grabbing; /* وقتی کلیک نگه داشته می‌شود */
+}
+/* استایل حالت فعال (Active) */
+.tab-item.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+    border: 1px solid rgba(0, 122, 255, 0.1);
+}
+
+.tab-item.active::after {
+    display: none; /* حذف خط سنتی زیرین */
+}
+
+/* هاور دکمه‌ها */
+.tab-item:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.5);
+    color: #1d1d1f;
+}
+
+/* مخفی‌سازی اسکرول‌بار برای تمیزی بیشتر */
+.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.match-card { background: #fff; border-radius: 20px; padding: 20px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border: 1px solid rgba(0,0,0,0.02); }
+.score-pill { background: #1d1d1f; color: #fff; padding: 8px 20px; border-radius: 12px; font-weight: 900; font-size: 18px; min-width: 80px; text-align: center; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+td { padding: 18px; text-align: center; background: rgba(255,255,255,0.5); font-weight: 600; }
+td:first-child { border-radius: 15px 0 0 15px; }
+td:last-child { border-radius: 0 15px 15px 0; }
+
+.btn { border: none; padding: 12px 20px; border-radius: 12px; cursor: pointer; font-weight: 700; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+.btn-primary { background: var(--primary-grad); color: #fff; }
+.btn-danger { background: #fff; color: var(--danger); border: 1px solid #ffebeb; }
+
+.input-box { background: #fff; padding: 25px; border-radius: 25px; margin-bottom: 30px; }
+.input-row { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; }
+input, select { background: #f5f5f7; border: 1px solid transparent; padding: 12px; border-radius: 12px; flex: 1; }
+
+.animate-item { opacity: 0; }
+
+#anaStatsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+.stat-card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    border-bottom: 4px solid var(--primary);
+}
+
+/* استایل بخش بازیکنان */
+#tab-players {
+    width: 100%;
+    display: none; /* در ابتدا مخفی است */
+}
+
+#playerListGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* کارت‌های بازیکنان */
+.player-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: transform 0.2s;
+}
+
+.player-card:hover {
+    transform: translateY(-5px);
+}
+
+#playerMatchHistory .match-card {
+    background: #f8f8fa;
+    margin-bottom: 10px;
+    border-radius: 12px;
+}
+
+.admin-controls {
+    margin-top: auto; /* دکمه‌ها را به پایین سایدبار می‌چسباند */
+    padding-top: 20px;
+}
+
+.admin-controls .btn:hover {
+    background: #e5e5e7 !important;
+    transform: scale(1.02);
+}
+
+/* استایل مودال اعضا */
+.member-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.member-modal-overlay.active { opacity: 1; }
+
+.member-modal-card {
+    background: white;
+    width: 380px;
+    border-radius: 30px;
+    padding: 25px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    transform: translateY(20px);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.member-modal-overlay.active .member-modal-card { transform: translateY(0); }
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 { margin: 0; font-weight: 900; color: #1d1d1f; }
+
+.modal-header button {
+    background: #f2f2f7;
+    border: none;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.member-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background: #fbfbfd;
+    border-radius: 18px;
+    margin-bottom: 10px;
+    transition: 0.2s;
+}
+
+.member-item:hover { background: #f2f2f7; }
+
+.member-avatar {
+    font-size: 24px;
+    background: #fff;
+    width: 45px; height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.member-info { flex: 1; }
+.member-name { font-weight: 800; font-size: 14px; }
+.member-role { font-size: 11px; color: #86868b; }
+
+.status-indicator { width: 10px; height: 10px; border-radius: 50%; }
+.status-indicator.online { background: #34c759; box-shadow: 0 0 10px #34c759; }
+.status-indicator.away { background: #ffcc00; }
+.status-indicator.offline { background: #d1d1d6; }
+
+/* نشان کاربر در سمت چپ */
+.welcome-badge-left {
+    position: fixed;
+    top: 20px;
+    left: -300px; /* شروع از بیرون صفحه سمت چپ */
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px);
+    padding: 8px 15px;
+    border-radius: 20px 50px 50px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.6);
+    z-index: 9999;
+    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.welcome-badge-left.show {
+    left: 20px; /* جابجایی به سمت چپ صفحه */
+}
+
+.badge-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-direction: row-reverse; /* معکوس برای چیدمان صحیح در سمت چپ */
+}
+
+.badge-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+}
+
+.badge-text {
+    text-align: left;
+}
+
+.badge-text small {
+    display: block;
+    font-size: 9px;
+    color: #86868b;
+    text-transform: uppercase;
+}
+
+.badge-text strong {
+    font-size: 14px;
+    color: #1d1d1f;
+    font-weight: 800;
+}
+
+/* در فایل style.css */
+.member-list-scrollable {
+    max-height: 300px; /* بعد از این ارتفاع اسکرول ظاهر می‌شود */
+    overflow-y: auto;
+    padding-left: 10px; /* برای اینکه اسکرول روی متن نیفتد */
+}
+
+/* استایل اسکرول‌بار زیبا برای لیست اعضا */
+.member-list-scrollable::-webkit-scrollbar {
+    width: 4px;
+}
+
+.member-list-scrollable::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+/* کارت تایید خروج */
+.confirm-card {
+    text-align: center;
+    max-width: 320px !important;
+    padding: 30px !important;
+    animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.btn-confirm-yes {
+    flex: 1;
+    background: #ff3b30;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-confirm-no {
+    flex: 1;
+    background: #f2f2f7;
+    color: #1d1d1f;
+    border: none;
+    padding: 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-confirm-yes:hover { background: #d70015; transform: translateY(-2px); }
+.btn-confirm-no:hover { background: #e5e5ea; }
+
+/* استایل آیتم‌های لیست اعضا */
+.member-item-pro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #fbfbfd;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.avatar-circle {
+    width: 40px; height: 40px;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    font-size: 18px;
+}
+
+.member-details { flex: 1; display: flex; flex-direction: column; }
+.member-details strong { font-size: 14px; color: #1d1d1f; }
+.member-details span { font-size: 11px; color: #86868b; }
+
+.ban-action-btn {
+    background: #fff;
+    color: #ff3b30;
+    border: 1px solid #ffebeb;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    cursor: pointer;
+}
+.ban-action-btn:hover { background: #ff3b30; color: #fff; }
+
+/* استایل دکمه مسدود سازی برای ادمین */
+.ban-btn {
+    background: #ff3b30;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.ban-btn:hover {
+    background: #d70015;
+    transform: scale(1.05);
+}
+
+/* صفحه مسدود شده */
+.ban-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    background: #fff;
+    font-family: Vazirmatn;
+}
+
+#music-controller {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    z-index: 10000;
+}
+
+.music-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #007aff, #00c6ff);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 122, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+}
+
+/* انیمیشن ضربان‌دار وقتی آهنگ در حال پخش است */
+.music-btn.playing {
+    animation: pulse-music 2s infinite;
+}
+
+@keyframes pulse-music {
+    0% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.7); }
+    70% { box-shadow: 0 0 0 12px rgba(0, 122, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0); }
+}
+
+/* ویجت پشتیبانی - تم آبی حرفه‌ای */
+/* ویجت پشتیبانی - تم آبی حرفه‌ای */
+#support-widget-pro {
+    position: fixed;
+    top: 25px; 
+    left: 25px; /* تغییر از right به left */
+    right: auto;
+    z-index: 10005;
+    direction: rtl;
+}
+
+/* تنظیمات نهایی فوتر: وسط‌چین و با فاصله زیاد */
+.site-footer {
+    /* ایجاد فاصله زیاد از محتوای بالا برای رفتن به انتهای صفحه */
+    margin-top: 250px; 
+    padding-bottom: 80px;
+    
+    /* اطمینان از وسط‌چین شدن نسبت به محفظه اصلی */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    /* خط جداکننده ظریف */
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    clear: both;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 40px; /* فاصله از خط جداکننده */
+}
+
+.copyright {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1d1d1f;
+    margin: 0 0 8px 0;
+    letter-spacing: 0.5px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.credits {
+    font-size: 14px;
+    color: #86868b;
+    margin: 0 0 20px 0;
+}
+
+.credits strong {
+    color: #007aff; /* رنگ آبی برند صالح */
+    font-weight: 700;
+}
+
+.footer-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 12px;
+    color: #a1a1a6;
+    background: rgba(0, 0, 0, 0.03);
+    padding: 8px 20px;
+    border-radius: 50px;
+}
+
+.footer-info .dot {
+    width: 4px;
+    height: 4px;
+    background: #d2d2d7;
+    border-radius: 50%;
+}
+
+/* انیمیشن برای ورود نرم */
+.site-footer {
+    animation: footerSlideUp 1.5s ease-out;
+}
+
+@keyframes footerSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* بهینه‌سازی برای نمایشگرهای کوچک */
+@media (max-width: 600px) {
+    .site-footer {
+        margin-top: 150px;
+    }
+    .footer-info {
+        flex-direction: column;
+        gap: 8px;
+        background: none;
+    }
+    .footer-info .dot {
+        display: none;
+    }
+}
+
+.tg-anchor {
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* باکس اصلی با گرادینت آبی سایت شما */
+.tg-label-box {
+    background: var(--primary-grad); /* استفاده از گرادینت اصلی سایت */
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 20px rgba(0, 122, 255, 0.3); /* سایه آبی ملایم */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tg-label {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* چراغ سفید آنلاین (برای تضاد بهتر روی رنگ آبی) */
+.online-dot {
+    width: 9px;
+    height: 9px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    animation: pulse-white 2s infinite;
+}
+
+@keyframes pulse-white {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* افکت هاور */
+.tg-anchor:hover .tg-label-box {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(0, 122, 255, 0.4);
+    filter: brightness(1.1); /* کمی روشن‌تر در حالت هاور */
+}
+
+.tg-anchor:active {
+    transform: scale(0.97);
+}/* نوار اعلان فوق حرفه‌ای - Ultra Glass */
+#newsTicker {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 280px;
+    max-width: 550px;
+    height: 42px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(25px) saturate(200%) brightness(1.1);
+    -webkit-backdrop-filter: blur(25px) saturate(200%) brightness(1.1);
+    border: 0.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 100px; /* شکل کاملاً کپسولی */
+    z-index: 9999;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.05),
+        0 15px 35px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+#tickerWrapper {
+    display: flex;
+    white-space: nowrap;
+    animation: tickerLoop 25s linear infinite;
+    padding-right: 20px;
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.ticker-bullet {
+    width: 6px;
+    height: 6px;
+    background: var(--primary-grad);
+    border-radius: 50%;
+    margin-left: 12px;
+    box-shadow: 0 0 10px var(--primary);
+}
+
+.ticker-text {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1d1d1f;
+    letter-spacing: -0.2px;
+}
+
+/* مدیریت اعلان (Premium Modal) */
+.custom-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+    animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-content {
+    width: 420px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 30px;
+    border: 1px solid #fff;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+
+.modal-header h3 { 
+    font-size: 18px; 
+    font-weight: 900; 
+    background: var(--primary-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.input-group {
+    background: rgba(0,0,0,0.05);
+    padding: 6px;
+    border-radius: 18px;
+    display: flex;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+#newMsgInput {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-add {
+    background: #1d1d1f;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-add:hover { transform: scale(1.05); background: #000; }
+
+.message-list {
+    margin-top: 20px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.modal-msg-item {
+    background: #fff;
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    transition: 0.3s;
+}
+
+.modal-msg-item:hover { transform: translateX(-5px); }
+
+.btn-mini-del {
+    color: #ff3b30;
+    background: rgba(255, 59, 48, 0.1);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#newsTicker {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 700px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 100px;
+    z-index: 9999;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    direction: ltr; /* محاسبات انیمیشن از چپ به راست */
+}
+
+#tickerWrapper {
+    display: flex;
+    white-space: nowrap;
+    width: max-content;
+    /* چون 10 بار تکرار کردیم، زمان را 50 ثانیه می‌گذاریم تا سرعت ملایم باشد */
+    animation: megaLoop 50s linear infinite;
+}
+
+@keyframes megaLoop {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* جابجایی تا 50 درصد کل طول نوار (چون محتوا تکراری است، پرش دیده نمی‌شود) */
+        transform: translateX(-50%);
+    }
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    direction: rtl; /* متن‌ها فارسی بمانند */
+}
+
+.ticker-bullet {
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+    margin-left: 12px;
+    flex-shrink: 0;
+}
+
+.btn-edit-logo { 
+    background: #f2f2f7; 
+    color: #5856d6; 
+    padding: 6px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+}
+.btn-edit-logo:hover { background: #e5e5ea; }
+
+.player-avatar {
+    width: 55px; /* اندازه را از ۴۵ به ۵۵ افزایش دادیم */
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: none; /* هاله آبی حذف شد */
+    background: #f0f0f7;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* یک سایه بسیار ملایم برای جدا شدن از پس‌زمینه */
+}
+
+.player-avatar-container {
+    position: relative;
+    width: 55px; /* هماهنگ با سایز جدید عکس */
+    height: 55px;
+}
+
+.btn-edit-logo { 
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    background: #fff; 
+    width: 22px;
+    height: 22px;
+    /* بقیه کدها ثابت بماند... */
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Ultimate League Pro 2026 | Analytics Edition</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="newsTicker" style="display: none;">
+    <div id="tickerWrapper"></div>
+</div>
+
+<div class="sidebar">
+    <h1 style="font-weight: 900; font-size: 20px; margin-bottom: 30px; text-align: center;">مدیریت لیگ CJFA</h1>
+    <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-bottom: 20px;" onclick="createNewFolder()">+ ساخت پوشه جدید</button>
+    <div id="folderList" style="flex: 1; overflow-y: auto;"></div>
+
+</div>
+
+
+</div>
+
+<div class="main-wrapper">
+    <div id="captureArea">
+        <h1 id="viewTitle" style="font-weight: 900; font-size: 32px; margin-bottom: 30px;">انتخاب پوشه...</h1>
+        
+        <div id="mainUI" style="display: none;">
+            <div class="tabs">
+    <div class="tab-item active" onclick="switchTab('table', event)">
+        <span class="icon">🏆</span> جدول رده‌بندی
+    </div>
+    <div class="tab-item" onclick="switchTab('matches', event)">
+        <span class="icon">⚽</span> لیست بازی‌ها
+    </div>
+    <div class="tab-item" onclick="switchTab('players', event)">
+        <span class="icon">👤</span> مدیریت بازیکنان
+    </div>
+    <div class="tab-item" onclick="switchTab('analytics', event)">
+        <span class="icon">📊</span> آنالیز پیشرفته
+    </div>
+
+</div>
+
+            <div id="tab-table">
+                <div class="glass-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رتبه</th><th style="text-align: right;">تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>زده</th><th>خورده</th><th>تفاضل</th><th>امتیاز</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-matches" style="display: none;">
+                <div class="input-box" id="matchInputs">
+                    <div class="input-row">
+                        <select id="tA_select"></select>
+                        <input type="number" id="sA" placeholder="0" style="max-width: 60px;">
+                        <span>VS</span>
+                        <input type="number" id="sB" placeholder="0" style="max-width: 60px;">
+                        <select id="tB_select"></select>
+                        <button class="btn btn-primary" onclick="addMatch()">ثبت</button>
+                    </div>
+                </div>
+                <div id="matchDisplayList"></div>
+            </div>
+
+            <div id="tab-analytics" style="display: none;">
+                <div class="glass-card">
+                    <canvas id="leagueChart" style="width:100%; max-height:350px;"></canvas>
+                </div>
+                <div id="anaStatsGrid"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="globalActions" style="display: none; margin-top: 30px; gap: 15px;">
+    <button class="btn btn-primary" onclick="takeScreenshot()" style="background: #1d1d1f;">📸 خروجی تصویر</button>
+    <button type="button" class="btn" onclick="postTournamentMessage()" style="background: #007aff; color: white;">
+    💬 ثبت پیام تورنمنت
+</button>
+    <button class="btn btn-danger" id="delFolderBtn">🗑 حذف پوشه</button>
+</div>
+
+<div id="globalActions" style="display: none; margin-top: 30px; gap: 15px;">
+        </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p class="copyright">© 2026 CJFA. All rights reserved.</p>
+            <p class="credits">Designed & Developed by <strong>Saleh</strong></p>
+            <div class="footer-info">
+                <span>Inaugurated in 2026</span>
+                <span class="dot"></span>
+                <span>Organizing the Inaugural Season</span>
+                <span class="dot"></span>
+                <span>Legacy Established in 2017</span>
+            </div>
+        </div>
+    </footer>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="editor.js"></script>
+<script src="players.js"></script>
+<script src="predictor.js"></script>
+<script src="ai_analyzer.js"></script>
+<script src="ai_oracle.js"></script>
+<script src="stats_pro.js"></script>
+<script src="records.js"></script>
+<script src="tournament_news.js"></script>
+<script src="titles.js"></script>
+<script src="support.js"></script>
+<script src="backup_system.js"></script>
+<script src="cloud_sync.js"></script>
+
+</body>
+</html>
